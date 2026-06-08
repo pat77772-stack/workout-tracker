@@ -1,0 +1,16 @@
+model TrainingPlan {
+  id     Int    @id @default(autoincrement())
+  name   String
+  userId Int    @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  days TrainingDay[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  workoutSessions WorkoutSession[]
+
+  @@index([userId])
+  @@map("trainings_plans")
+}

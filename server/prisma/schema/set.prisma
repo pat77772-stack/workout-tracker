@@ -1,0 +1,14 @@
+model Set {
+  id Int @id @default(autoincrement())
+
+  trainingDayExerciseId Int                  @map("training_day_exercise_id")
+  trainingDayExercise   TrainingDayExercise? @relation(fields: [trainingDayExerciseId], references: [id], onDelete: Cascade)
+
+  reps     Int
+  weight   Float
+  isDone   Boolean @default(false) @map("is_done")
+  setOrder Int     @map("set_order")
+
+  @@unique([trainingDayExerciseId, setOrder])
+  @@map("sets")
+}

@@ -1,0 +1,17 @@
+model TrainingDay {
+  id     Int          @id @default(autoincrement())
+  planId Int          @map("plan_id")
+  plan   TrainingPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  dayOrder Int     @map("day_order")
+  isDone   Boolean @default(false) @map("is_done")
+
+  exercises TrainingDayExercise[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([planId, dayOrder])
+  @@index([planId])
+  @@map("training_days")
+}

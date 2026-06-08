@@ -1,0 +1,20 @@
+model TrainingDayExercise {
+  id Int @id @default(autoincrement())
+
+  trainingDayId Int @map("training_day_id")
+  exerciseId    Int @map("exercise_id")
+
+  trainingDay TrainingDay @relation(fields: [trainingDayId], references: [id], onDelete: Cascade)
+  exercise    Exercise    @relation(fields: [exerciseId], references: [id])
+
+  exerciseOrder Int     @map("exercise_order")
+  isDone        Boolean @default(false) @map("is_done")
+
+  sets Set[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([trainingDayId, exerciseId])
+  @@map("training_day_exercises")
+}

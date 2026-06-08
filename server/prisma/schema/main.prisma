@@ -1,0 +1,19 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// logic of the app is based on the following structure:
+
+// TrainingPlan → TrainingDay → TrainingDayExercise → Set
+//         (template)
+
+//                 ↓ start training
+
+// WorkoutSession → WorkoutExercise → WorkoutSet
+//         (history / facts)
+// we don't use WorkoutDay in WorkoutSession, because user can do exercises in any order, and even skip some days, but we want to keep history of what exercises and sets he actually did, so we store it in WorkoutExercise and WorkoutSet

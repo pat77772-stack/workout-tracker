@@ -1,0 +1,16 @@
+model WorkoutSet {
+  id Int @id @default(autoincrement())
+
+  workoutExerciseId Int             @map("workout_exercise_id")
+  workoutExercise   WorkoutExercise @relation(fields: [workoutExerciseId], references: [id], onDelete: Cascade)
+
+  plannedReps   Int
+  plannedWeight Float?
+
+  actualReps   Int?
+  actualWeight Float?
+
+  isDone Boolean @default(false)
+
+  @@map("workout_sets")
+}

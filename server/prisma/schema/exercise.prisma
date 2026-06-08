@@ -1,0 +1,25 @@
+model Exercise {
+  id       Int              @id @default(autoincrement())
+  name     String
+  category ExerciseCategory
+  isCustom Boolean          @default(false) @map("is_custom")
+
+  userId Int?  @map("user_id")
+  user   User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  trainingDayExercise TrainingDayExercise[]
+
+  createdAt        DateTime          @default(now()) @map("created_at")
+  workoutExercises WorkoutExercise[]
+
+  @@map("exercises")
+}
+
+enum ExerciseCategory {
+  LEGS
+  ARMS
+  BACK
+  CHEST
+  SHOULDERS
+  CORE
+}

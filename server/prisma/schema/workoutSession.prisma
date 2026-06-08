@@ -1,0 +1,18 @@
+model WorkoutSession {
+  id Int @id @default(autoincrement())
+
+  userId Int  @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  planId Int          @map("plan_id")
+  plan   TrainingPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  startedAt DateTime  @default(now()) @map("started_at")
+  endedAt   DateTime? @map("ended_at")
+
+  exercises WorkoutExercise[]
+
+  @@index([userId])
+  @@index([planId])
+  @@map("workout_sessions")
+}

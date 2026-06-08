@@ -1,0 +1,14 @@
+model User {
+  id              Int              @id @default(autoincrement())
+  email           String           @unique
+  name            String?
+  password        String
+  plans           TrainingPlan[]
+  workoutSessions WorkoutSession[]
+
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+  exercises Exercise[]
+
+  @@map("users")
+}
